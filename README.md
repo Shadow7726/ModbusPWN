@@ -1,470 +1,349 @@
 <div align="center">
 
-<a href="https://github.com/Shadow7726/Modbus-Pentest-Toolkit">
-  <img src=".github/banner.svg" alt="ModbusPWN Banner" width="100%"/>
+<a href="https://github.com/Shadow7726/ModbusPWN">
+  <img src=".github/banner.svg" alt="ModbusPWN" width="100%"/>
 </a>
 
-<br/>
-<br/>
+<br/><br/>
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Modbus](https://img.shields.io/badge/Modbus-TCP%20%7C%20RTU-ee5a24?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTMgM2gxOHYxOEgzeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNyA3aDEwdjEwSDd6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMyIvPjwvc3ZnPg==)](https://modbus.org)
-[![Platform](https://img.shields.io/badge/Platform-Kali%20%7C%20Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)](#installation)
-[![ICS](https://img.shields.io/badge/ICS%2FSCADA-Security-critical?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJMNCAxOGgxNnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=&color=dc3545)](#legal-disclaimer)
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Modbus RTU](https://img.shields.io/badge/Modbus-RTU%20%7C%20Serial-FF6B35?style=for-the-badge)](https://modbus.org)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-blue?style=for-the-badge)]()
+[![ICS/SCADA](https://img.shields.io/badge/ICS-SCADA-red?style=for-the-badge)]()
+[![PySerial](https://img.shields.io/badge/pyserial-3.5+-yellow?style=for-the-badge)](https://pypi.org/project/pyserial/)
+[![PyInstaller](https://img.shields.io/badge/PyInstaller-.exe%20Ready-orange?style=for-the-badge)](https://pyinstaller.org)
 
-[![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-ICS-blue?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+)](https://attack.mitre.org/techniques/ics/)
-[![CVEs](https://img.shields.io/badge/CVEs-30%2B%20Documented-orange?style=flat-square)](#vulnerability-database)
-[![Modules](https://img.shields.io/badge/Attack%20Modules-10-red?style=flat-square)](#-modbuspwn--attack-framework)
-[![pymodbus](https://img.shields.io/badge/pymodbus-3.6%2B-00979D?style=flat-square)](https://pypi.org/project/pymodbus/)
-[![scapy](https://img.shields.io/badge/scapy-2.5%2B-2C2D72?style=flat-square)](https://scapy.net/)
+**Advanced Modbus RTU Serial Protocol Analyzer & Security Assessment Tool**
 
-<br/>
+*Like Wireshark for the Modbus serial bus — capture, decode, alert, replay.*
 
-**The most comprehensive open-source Modbus security research toolkit.**<br/>
-Protocol documentation · Vulnerability database · Automated attack framework · Pentest methodology
-
-<br/>
-
-[Get Started](#-quick-start) · [Documentation](#-documentation) · [Attack Scripts](#-modbuspwn--attack-framework) · [CVE Database](#vulnerability-database) · [Pentest Plan](#pentest-methodology)
-
-<br/>
-
----
+[Features](#-features) · [Quick Start](#-quick-start) · [COM Pair Setup](#-com-pair-proxy-windows) · [Usage](#-usage) · [Build .exe](#%EF%B8%8F-build-standalone-exe)
 
 </div>
 
-<br/>
+---
 
 ## Overview
 
-This repository provides everything needed for authorized Modbus security assessments — from understanding the protocol to exploiting its design flaws. Built for ICS/SCADA security researchers, pentesters, and red teamers.
+**ModbusPWN Monitor** is a professional-grade Modbus RTU serial protocol analyzer built for ICS/SCADA security assessments. It operates as a **transparent proxy** between your technician tool (.exe) and the PLC, intercepting and decoding every Modbus transaction in real-time without disrupting operations.
+
+```
+┌──────────────┐     ┌───────────────────────────┐     ┌──────────┐
+│ Physical PLC │◄───►│   ModbusPWN Monitor Pro   │◄───►│ Tech.exe │
+│   (RS-485)   │     │  Capture · Decode · Alert  │     │ (COM11)  │
+│    COM3      │     │        (COM10)              │     │          │
+└──────────────┘     └───────────────────────────┘     └──────────┘
+                        │          │          │
+                   Live Display  Alerts   Capture Files
+                   (colored)    (writes)  (.json/.csv/.hex)
+```
+
+## Features
 
 <table>
 <tr>
 <td width="50%">
 
-**What's Inside**
-
-- Complete Modbus protocol reference (zero to expert)
-- 30+ documented CVEs with exploitation details
-- 10 automated attack modules (TCP + RTU serial)
-- Centralized menu-driven pentest framework
-- 7-phase pentest methodology with 25+ test cases
-- MITRE ATT&CK ICS technique mappings
-- Real-world ICS malware analysis
+### Protocol Analysis
+- Real-time frame decode with colored dashboard
+- All standard function codes (FC1-6, 8, 15-17, 22-24, 43)
+- FC8 Diagnostics — all 20 sub-functions decoded
+- Exception response identification and alerting
+- CRC-16/Modbus validation on every frame
+- Transaction matching with latency measurement
 
 </td>
 <td width="50%">
 
-**Key Features**
-
-- Dual-mode: Modbus TCP (Ethernet) + RTU (Serial RS-485)
-- Every script works standalone AND via centralized menu
-- Full CRC-16/Modbus implementation
-- Session logging for all operations
-- CSV export for register/coil dumps
-- Serial-to-TCP bridge support (mbusd, socat, ser2net)
+### Security Monitoring
+- **WRITE operation alerting** with risk classification
+- Register change tracking and anomaly detection
+- Force Listen Only (FC8/Sub4) critical alert
+- Restart Communications (FC8/Sub1) detection
+- Clear Counters (FC8/Sub10) evidence removal alert
+- Full security audit report generation
 
 </td>
 </tr>
-</table>
-
-<br/>
-
-## 🚀 Quick Start
-
-```bash
-# Clone
-git clone https://github.com/Shadow7726/Modbus-Pentest-Toolkit.git
-cd Modbus-Pentest-Toolkit
-
-# Install dependencies
-cd "Modbus Pentest Scripts"
-pip install -r requirements.txt
-
-# Launch the framework
-python3 modbuspwn.py
-
-# Or run individual modules
-python3 01_scanner.py --tcp 192.168.1.0/24
-```
-
-> **Serial users:** Add yourself to the `dialout` group for port access:
-> ```bash
-> sudo usermod -aG dialout $USER && newgrp dialout
-> ```
-
-<br/>
-
-## 📚 Documentation
-
-<table>
-<tr>
-<td align="center" width="25%">
-<a href="MODBUS.md">
-<img src="https://img.shields.io/badge/📖-Protocol_Reference-2ea043?style=for-the-badge" alt="Protocol Reference"/>
-</a>
-<br/><br/>
-<b><a href="MODBUS.md">MODBUS.md</a></b>
-<br/>
-<sub>Complete protocol reference from zero knowledge to frame-level CRC calculation. Architecture, data model, function codes, and security analysis.</sub>
-</td>
-<td align="center" width="25%">
-<a href="modbus-vulnerabilities-cve-reference.md">
-<img src="https://img.shields.io/badge/🔓-CVE_Database-dc3545?style=for-the-badge" alt="CVE Database"/>
-</a>
-<br/><br/>
-<b><a href="modbus-vulnerabilities-cve-reference.md">Vulnerabilities & CVEs</a></b>
-<br/>
-<sub>30+ CVEs, 10 protocol design flaws, MITRE ATT&CK ICS mappings, malware profiles (Industroyer, TRITON, PIPEDREAM, FrostyGoop).</sub>
-</td>
-<td align="center" width="25%">
-<a href="modbus-pentest-tools-reference.md">
-<img src="https://img.shields.io/badge/🛠️-Tools_Reference-58a6ff?style=for-the-badge" alt="Tools Reference"/>
-</a>
-<br/><br/>
-<b><a href="modbus-pentest-tools-reference.md">Tools Reference</a></b>
-<br/>
-<sub>19-section guide covering pymodbus, Metasploit, Nmap, Scapy, boofuzz, Wireshark, hardware tools, serial config, and simulation.</sub>
-</td>
-<td align="center" width="25%">
-<a href="modbus-rtu-serial-pentest.md">
-<img src="https://img.shields.io/badge/📋-Pentest_Plan-e3b341?style=for-the-badge" alt="Pentest Plan"/>
-</a>
-<br/><br/>
-<b><a href="modbus-rtu-serial-pentest.md">Pentest Methodology</a></b>
-<br/>
-<sub>7-phase pentest plan with 25+ test cases, ready-to-run scripts, and reporting template for professional assessments.</sub>
-</td>
-</tr>
-</table>
-
-<br/>
-
-## ⚔️ ModbusPWN — Attack Framework
-
-Centralized terminal tool with **10 attack modules**. Every module works standalone via CLI or through the interactive menu.
-
-```
-╔══════════════════════════════════════════════════════════╗
-║                 MODBUSPWN v1.0                           ║
-║          Modbus Protocol Pentest Framework                ║
-╚══════════════════════════════════════════════════════════╝
-
-  [1]  Scanning & Discovery        [6]  Denial of Service
-  [2]  Baud Rate Detection         [7]  Protocol Fuzzing
-  [3]  Information Gathering       [8]  Man-in-the-Middle
-  [4]  Register/Coil Read & Dump   [9]  Capture & Replay
-  [5]  Write Operations            [10] Known Exploits
-```
-
-### Attack Modules
-
-| Module | Script | Capabilities | MITRE |
-|:-------|:-------|:-------------|:-----:|
-| **🔍 Scanner** | [`01_scanner.py`](Modbus%20Pentest%20Scripts/01_scanner.py) | TCP port scan, UID enumeration (1-247), FC17 Report Slave ID, MEI Device ID, broadcast probe | [T0846](https://attack.mitre.org/techniques/T0846/) |
-| **📡 Baudrate** | [`02_baudrate.py`](Modbus%20Pentest%20Scripts/02_baudrate.py) | Active detection (FC03 + CRC validation), passive ASCII scoring, frame detection | — |
-| **📊 Info Gather** | [`03_info_gather.py`](Modbus%20Pentest%20Scripts/03_info_gather.py) | FC enumeration (1-127), register mapping, diagnostics enum, device profiling | [T0802](https://attack.mitre.org/techniques/T0802/) |
-| **📖 Reader** | [`04_reader.py`](Modbus%20Pentest%20Scripts/04_reader.py) | Full 4-table dump to CSV, live monitor, differential snapshots | [T0801](https://attack.mitre.org/techniques/T0801/) |
-| **✏️ Writer** | [`05_writer.py`](Modbus%20Pentest%20Scripts/05_writer.py) | FC05/06/15/16/22/23, batch CSV write, bit flip, mass coil toggle | [T0855](https://attack.mitre.org/techniques/T0855/) |
-| **💥 DoS** | [`06_dos.py`](Modbus%20Pentest%20Scripts/06_dos.py) | Request flood, broadcast storm, malformed frames, conn exhaust, force listen-only | [T0814](https://attack.mitre.org/techniques/T0814/) |
-| **🧬 Fuzzer** | [`07_fuzzer.py`](Modbus%20Pentest%20Scripts/07_fuzzer.py) | 256 FC fuzz, boundary values, PDU length mutation, CRC manipulation | — |
-| **🕵️ MitM** | [`08_mitm.py`](Modbus%20Pentest%20Scripts/08_mitm.py) | TCP/serial proxy, register/coil value injection, selective packet drop | [T0830](https://attack.mitre.org/techniques/T0830/) |
-| **🔁 Replay** | [`09_replay.py`](Modbus%20Pentest%20Scripts/09_replay.py) | Capture TCP/RTU traffic, parse & display frames, replay with timing | [T0833](https://attack.mitre.org/techniques/T0833/) |
-| **💀 Exploit** | [`10_exploit.py`](Modbus%20Pentest%20Scripts/10_exploit.py) | Disable slave, clear diagnostics, PLC stop/run, setpoint attack, coil bomb, historian poisoning | [T0831](https://attack.mitre.org/techniques/T0831/) |
-
-### Usage Examples
-
-<details>
-<summary><b>🔍 Scanning & Discovery</b></summary>
-
-```bash
-# Scan a subnet for Modbus TCP devices
-python3 01_scanner.py --tcp 192.168.1.0/24
-
-# Enumerate Unit IDs on a known host
-python3 01_scanner.py --tcp 192.168.1.100 --uid-scan
-
-# RTU serial UID scan
-python3 01_scanner.py --rtu /dev/ttyUSB0 --baud 9600 --uid-scan
-```
-</details>
-
-<details>
-<summary><b>📡 Baud Rate Detection</b></summary>
-
-```bash
-# Active detection — sends FC03 at every baud/parity combo
-python3 02_baudrate.py /dev/ttyUSB0 --mode active
-
-# Passive detection — listens and scores traffic
-python3 02_baudrate.py /dev/ttyUSB0 --mode passive --timeout 30
-```
-</details>
-
-<details>
-<summary><b>📊 Full Enumeration</b></summary>
-
-```bash
-# Run all info gathering modules
-python3 03_info_gather.py --tcp 192.168.1.100 -u 1 --all
-
-# Dump all registers and coils to CSV
-python3 04_reader.py --tcp 192.168.1.100 -u 1 --dump-all
-
-# Monitor register changes in real time
-python3 04_reader.py --tcp 192.168.1.100 -u 1 --monitor --regs 0-100
-```
-</details>
-
-<details>
-<summary><b>💥 Attack Operations</b></summary>
-
-```bash
-# Write attack — modify holding registers
-python3 05_writer.py --tcp 192.168.1.100 -u 1 --write-reg 100 9999
-
-# DoS — flood test at 500 req/sec
-python3 06_dos.py --tcp 192.168.1.100 -u 1 --flood --rate 500
-
-# Fuzzing — test all function codes
-python3 07_fuzzer.py --tcp 192.168.1.100 -u 1 --all --rounds 200
-
-# MitM proxy with value injection
-python3 08_mitm.py --tcp-proxy --listen 5020 --target 192.168.1.100:502 --inject-reg 100:9999
-
-# Capture and replay
-python3 09_replay.py --tcp 192.168.1.100 --capture --duration 60 -o capture.json
-python3 09_replay.py --tcp 192.168.1.100 --replay capture.json
-
-# Non-destructive recon using exploit module
-python3 10_exploit.py --tcp 192.168.1.100 -u 1 --recon
-```
-</details>
-
-<details>
-<summary><b>🖥️ Centralized Menu (modbuspwn.py)</b></summary>
-
-```bash
-# Launch with TCP target
-python3 modbuspwn.py --tcp 192.168.1.100 -u 1
-
-# Launch with RTU serial target
-python3 modbuspwn.py --rtu /dev/ttyUSB0 --baud 9600 -u 1
-
-# Launch with serial-to-TCP bridge
-python3 modbuspwn.py --bridge /dev/ttyUSB0 --baud 9600 --bridge-port 5020
-```
-</details>
-
-<br/>
-
-## 📋 Pentest Workflow
-
-```
- ┌────────────────────────────────────────────────────────────────┐
- │                     MODBUS PENTEST FLOW                        │
- ├────────────────────────────────────────────────────────────────┤
- │                                                                │
- │  Phase 1 ▸ RECONNAISSANCE                                     │
- │  ├── 01_scanner.py    → Find devices, enumerate Unit IDs      │
- │  ├── 02_baudrate.py   → Detect serial parameters (if RTU)     │
- │  └── 03_info_gather   → FC enum, register map, device ID      │
- │                                                                │
- │  Phase 2 ▸ DATA EXTRACTION                                    │
- │  ├── 04_reader.py     → Full register dump to CSV             │
- │  └── 04_reader.py     → Monitor live values, diff snapshot    │
- │                                                                │
- │  Phase 3 ▸ VULNERABILITY ASSESSMENT                           │
- │  ├── 07_fuzzer.py     → Find crashes, bad input handling      │
- │  └── 10_exploit.py    → Check write access, diag access       │
- │                                                                │
- │  Phase 4 ▸ EXPLOITATION                                       │
- │  ├── 05_writer.py     → Modify registers/coils                │
- │  ├── 10_exploit.py    → Run exploit patterns                  │
- │  └── 06_dos.py        → Stress test resilience                │
- │                                                                │
- │  Phase 5 ▸ ADVANCED                                           │
- │  ├── 08_mitm.py       → Intercept and modify traffic          │
- │  └── 09_replay.py     → Record and replay sessions            │
- │                                                                │
- └────────────────────────────────────────────────────────────────┘
-```
-
-<br/>
-
-## Vulnerability Database
-
-The [CVE reference](modbus-vulnerabilities-cve-reference.md) covers:
-
-| Category | Count | Highlights |
-|:---------|:-----:|:-----------|
-| Schneider Modicon CVEs | 10+ | RCE, auth bypass, DoS on M340/Quantum/Premium |
-| libmodbus CVEs | 5+ | Buffer overflows, heap OOB reads |
-| Other Vendor CVEs | 15+ | Wago, Rockwell, OpenPLC, Siemens |
-| Protocol Design Flaws | 10 | PV-01 through PV-10 (structural, unfixable) |
-| MITRE ATT&CK ICS | 15 | Mapped to framework techniques |
-| ICS Malware Profiles | 4 | Industroyer, TRITON, PIPEDREAM, FrostyGoop |
-| Remediation Items | 14 | Prioritized P1–P14 with owner assignments |
-
-<br/>
-
-## Why Modbus Has Zero Security
-
-<table>
 <tr>
 <td>
 
-| Security Property | Status |
-|:------------------|:------:|
-| Authentication | ❌ None |
-| Authorization | ❌ None |
-| Encryption | ❌ None |
-| Integrity | ⚠️ CRC only (error detection, not security) |
-| Replay Protection | ❌ None |
-| Session Management | ❌ None |
+### Proxy Modes
+- **COM Pair** — com0com virtual port (Windows .exe tools)
+- **PTY** — pseudo-terminal pairs (Linux)
+- **TCP Bridge** — cross-platform TCP-to-serial
+- **Passive Tap** — read-only second adapter on bus
 
 </td>
 <td>
 
-> **Any device on the network or bus can read and write any register on any slave.**
->
-> That's the fundamental vulnerability everything else builds on. The protocol was designed in 1979 for isolated serial networks — it was never meant to be secure, and bolting security on top is the only option.
+### Capture & Replay
+- Save to JSON + CSV + hex dump simultaneously
+- Replay captures to serial port or Modbus TCP target
+- Speed control (0.1x slow-mo to 10x fast-forward)
+- UID and function code filtering
+- Offline analysis with audit report generation
 
 </td>
 </tr>
 </table>
 
-<br/>
+## Quick Start
 
-## Serial vs TCP — Know the Difference
-
-| | Modbus RTU (Serial) | Modbus TCP (Ethernet) |
-|:-|:-------------------|:----------------------|
-| **Physical** | RS-485 / RS-232 wire | Ethernet cable |
-| **Addressing** | Unit ID 1-247 on shared bus | IP:port + Unit ID |
-| **Has an IP?** | No — requires USB adapter | Yes (port 502) |
-| **Frame check** | CRC-16 (polynomial 0xA001) | TCP checksum |
-| **Pentest tools** | pymodbus serial, modpoll -m rtu | Nmap, Metasploit, Shodan |
-| **Bridge to TCP** | mbusd, socat, ser2net | N/A |
-
-<br/>
-
-## 📂 Repository Structure
-
-```
-Modbus-Pentest-Toolkit/
-│
-├── 📄 README.md                               ← You are here
-├── 📖 MODBUS.md                               ← Complete protocol reference
-├── 🔓 modbus-vulnerabilities-cve-reference.md  ← CVEs, ATT&CK, malware analysis
-├── 🛠️ modbus-pentest-tools-reference.md        ← 19-section tool deep dive
-├── 📋 modbus-rtu-serial-pentest.md             ← 7-phase pentest methodology
-├── 📡 modbus_baudrate_detect.py                ← Standalone baud rate detector
-│
-├── ⚔️ Modbus Pentest Scripts/                  ← ModbusPWN attack framework
-│   ├── modbuspwn.py                            ← Centralized menu-driven tool
-│   ├── 01_scanner.py → 10_exploit.py           ← 10 standalone attack modules
-│   ├── utils.py                                ← Shared utilities (CRC, frames)
-│   ├── requirements.txt                        ← Python dependencies
-│   └── README.md                               ← Scripts documentation
-│
-└── .github/
-    └── banner.svg                              ← Repository banner
-```
-
-<br/>
-
-## Installation
-
-<details>
-<summary><b>Prerequisites</b></summary>
-
-- Python 3.8+
-- pip
-- Linux recommended (Kali Linux ideal)
-- For serial (RTU): USB-to-RS485 adapter (`/dev/ttyUSB0`)
-
-</details>
+### Requirements
 
 ```bash
-# Clone
-git clone https://github.com/Shadow7726/Modbus-Pentest-Toolkit.git
-cd Modbus-Pentest-Toolkit
-
-# Install Python dependencies
-cd "Modbus Pentest Scripts"
-pip install -r requirements.txt
-
-# Serial port permissions (Linux)
-sudo usermod -aG dialout $USER
-
-# Launch
-python3 modbuspwn.py
+pip install pyserial
 ```
 
-<details>
-<summary><b>Full Kali Setup (all tools)</b></summary>
+### Run Interactive Mode
 
 ```bash
-# Core Python libraries
-pip install pymodbus pyserial scapy cryptography
-
-# Modbus CLI tools
-sudo apt install -y nmap wireshark socat minicom picocom screen
-
-# Modpoll (standalone binary)
-wget https://www.modbusdriver.com/downloads/modpoll.tgz
-tar xzf modpoll.tgz && sudo cp modpoll/linux_x86-64/modpoll /usr/local/bin/
-
-# Serial-to-TCP bridge
-pip install mbusd
-# Or build from source: https://github.com/3cky/mbusd
-
-# Metasploit modules (pre-installed on Kali)
-msfconsole -q -x "search modbus; exit"
+python modbus_monitor_pro.py -i
 ```
-</details>
 
-<br/>
+```
+╔════════════════════════════════════════════════════════════════╗
+║       ModbusPWN Monitor Pro v1.0.0                             ║
+║       Advanced Modbus Serial Analyzer & Security Tool         ║
+║       ICS/SCADA White-Hat Security Assessment                 ║
+╚════════════════════════════════════════════════════════════════╝
 
-## References
+  Select mode:
+    [1] COM Pair Proxy     Windows: .exe keeps real COM (com0com)
+    [2] PTY Proxy          Linux: virtual /dev/pts/X
+    [3] TCP Bridge Proxy   Cross-platform: tool uses TCP
+    [4] Passive Tap        Second adapter, read-only
+    [5] Replay Capture     Replay a .json capture file
+    [6] Analyze Capture    Deep analysis + audit report
+```
 
-| Resource | Description |
-|:---------|:------------|
-| [Modbus Application Protocol V1.1b3](https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf) | Official protocol specification |
-| [Modbus over Serial Line V1.02](https://modbus.org/docs/Modbus_over_serial_line_V1_02.pdf) | RTU/ASCII serial specification |
-| [MITRE ATT&CK for ICS](https://attack.mitre.org/techniques/ics/) | ICS technique framework |
-| [CISA ICS Advisories](https://www.cisa.gov/news-events/ics-advisories) | Vendor vulnerability advisories |
-| [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final) | Guide to ICS Security |
+## COM Pair Proxy (Windows)
 
-<br/>
+The killer feature for Windows .exe technician tools that require a real COM port.
 
-## Legal Disclaimer
+### How It Works
 
-> [!CAUTION]
-> This toolkit is intended **exclusively** for authorized security testing. Modbus controls physical processes — pumps, valves, motors, temperature controllers, power systems. **Unauthorized access can cause equipment damage, environmental harm, or endanger human life.**
+```
+┌───────────┐    RS-485    ┌──────────────────────────┐   com0com    ┌──────────┐
+│    PLC    │◄────────────►│  ModbusPWN Monitor       │◄────────────►│ Tech.exe │
+│           │    COM3      │  (opens COM10)            │   COM10↔11  │ (COM11)  │
+└───────────┘              │                           │              └──────────┘
+                           │  All traffic captured     │
+                           │  Zero latency added       │
+                           │  Tech .exe sees COM11     │
+                           └──────────────────────────┘
+```
 
-- ✅ Authorized penetration testing with **written permission**
-- ✅ Security research in **isolated lab environments**
-- ✅ CTF competitions and educational purposes
-- ✅ Defensive security assessment and hardening
-- ❌ Unauthorized access to any control system
-- ❌ Testing on production systems without explicit authorization
+### Setup
 
-Unauthorized access to control systems violates computer fraud laws in most jurisdictions.
+**1. Install com0com** (virtual COM port driver):
+> https://sourceforge.net/projects/com0com/
 
-<br/>
+**2. Create a COM port pair:**
+```cmd
+setupc.exe install PortName=COM10 PortName=COM11
+```
 
-<div align="center">
+**3. Run the monitor on your end (COM10):**
+```bash
+python modbus_monitor_pro.py --port COM3 --proxy com --virtual-port COM10
+```
+
+**4. Point the technician .exe to COM11** — it thinks it's talking directly to the PLC.
+
+## Usage
+
+### CLI Examples
+
+```bash
+# COM pair proxy (Windows .exe tool)
+python modbus_monitor_pro.py --port COM3 --proxy com --virtual-port COM10
+
+# Linux PTY proxy
+python modbus_monitor_pro.py --port /dev/ttyUSB0 --proxy pty
+
+# TCP bridge
+python modbus_monitor_pro.py --port COM3 --proxy tcp --tcp-port 50200
+
+# Passive tap (read-only second adapter)
+python modbus_monitor_pro.py --port /dev/ttyUSB1 --passive
+
+# With verbose decode + hex dump + write-only filter
+python modbus_monitor_pro.py --port COM3 --proxy com --virtual-port COM10 -v --hex -w
+
+# Filter specific unit ID
+python modbus_monitor_pro.py --port COM3 --passive --uid 1
+
+# Replay capture to serial
+python modbus_monitor_pro.py --replay capture.json --port COM3 --speed 2.0
+
+# Replay to Modbus TCP target
+python modbus_monitor_pro.py --replay capture.json --tcp-target 192.168.1.100:502
+
+# Offline analysis + audit report
+python modbus_monitor_pro.py --analyze capture.json
+```
+
+### CLI Flags
+
+| Flag | Description |
+|------|-------------|
+| `--port`, `-p` | Physical serial port (COM3, /dev/ttyUSB0) |
+| `--baud`, `-b` | Baud rate (default: 9600) |
+| `--parity` | N / E / O (default: N) |
+| `--proxy` | Proxy mode: `com`, `pty`, `tcp` |
+| `--virtual-port` | com0com port (your end, e.g. COM10) |
+| `--tcp-port` | TCP bridge port (default: 50200) |
+| `--passive` | Read-only passive tap |
+| `--replay FILE` | Replay a capture file |
+| `--analyze FILE` | Analyze capture + generate audit report |
+| `--verbose`, `-v` | Verbose field-level decode |
+| `--hex` | Show raw hex dump per frame |
+| `--writes-only`, `-w` | Only show WRITE operations |
+| `--uid`, `-u` | Filter by unit ID |
+| `--speed` | Replay speed multiplier |
+| `--output`, `-o` | Output capture filename |
+| `-i` | Interactive menu mode |
+
+## Live Dashboard Output
+
+```
+    #             Time  Dir  UID   FC  Function                    Cat    CRC      Lat  Details
+────────────────────────────────────────────────────────────────────────────────────────────────
+    1  14:23:01.234567  →TX    1    3  Read Holding Registers     READ   OK              Read holding_regs @ 0..9
+    2  14:23:01.248123  ←RX    1    3  Read Holding Registers     READ   OK    13.6ms  Response: [100, 200, 0, 0, 512, 1024, 0, 0]
+    3  14:23:02.100000  →TX    1   16  Write Multiple Registers   WRITE  OK              Write 2 regs @ 100 = [10, 258]
+    4  14:23:02.115400  ←RX    1   16  Write Multiple Registers   WRITE  OK    15.4ms  ACK: 2 regs @ 100
+    5  14:23:03.050000  →TX    1    8  Diagnostics                DIAG   OK              Diag: Force Listen Only !! FORCE LISTEN ONLY
+```
+
+- **→TX** (yellow) = Request to PLC | **←RX** (green) = Response from PLC
+- **WRITE** ops highlighted in red with HIGH risk
+- **Exceptions** in red background
+- **Latency** color-coded: green <100ms, yellow <1000ms, red >1000ms
+- **CRC** validation on every frame
+
+## Security Audit Report
+
+The analyzer auto-generates a comprehensive audit report:
+
+```
+════════════════════════════════════════════════════════════════════════
+  MODBUS SERIAL SECURITY AUDIT REPORT
+  Generated: 2024-12-10 14:30:00
+════════════════════════════════════════════════════════════════════════
+
+1. SESSION SUMMARY
+   Duration:       300s (5.0 min)
+   Total Requests: 1,247
+   Write Operations: 23
+
+2. DISCOVERED DEVICES
+   UID   1: 1200 requests
+   UID   2: 47 requests
+
+3. SECURITY FINDINGS
+   [CRITICAL] — 1 finding
+     Force Listen Only command detected
+
+   [HIGH] — 23 findings
+     Register write operations (unrestricted)
+
+4. RISK ASSESSMENT
+   Authentication:     NONE
+   Encryption:         NONE
+   Write Access:       UNRESTRICTED
+   Replay Vulnerable:  YES
+
+   OVERALL RISK: CRITICAL
+════════════════════════════════════════════════════════════════════════
+```
+
+## Build Standalone .exe
+
+### Windows
+
+```cmd
+REM 1. Install Python 3.10-3.12 from python.org
+REM 2. Run the build script:
+build_exe.bat
+
+REM Output: dist\ModbusPWN-Monitor.exe
+```
+
+### Linux
+
+```bash
+chmod +x build_exe.sh
+./build_exe.sh
+# Output: dist/ModbusPWN-Monitor
+```
+
+### Manual Build
+
+```bash
+pip install pyserial pyinstaller
+pyinstaller --onefile --name ModbusPWN-Monitor modbus_monitor_pro.py
+```
+
+## Repository Structure
+
+```
+ModbusPWN/
+├── .github/
+│   └── banner.svg                  # Repo banner
+├── modbus-pentest-scripts/
+│   ├── modbus_monitor_pro.py       # Main tool — standalone analyzer
+│   ├── 11_serial_monitor.py        # Full serial monitor with proxy engine
+│   ├── ModbusPWN-Monitor.spec      # PyInstaller spec file
+│   ├── build_exe.bat               # Windows .exe build script
+│   └── build_exe.sh                # Linux binary build script
+├── .gitignore
+└── README.md
+```
+
+## Decoded Function Codes
+
+| FC | Name | Category | Risk |
+|----|------|----------|------|
+| 01 | Read Coils | READ | LOW |
+| 02 | Read Discrete Inputs | READ | LOW |
+| 03 | Read Holding Registers | READ | LOW |
+| 04 | Read Input Registers | READ | LOW |
+| 05 | Write Single Coil | WRITE | **HIGH** |
+| 06 | Write Single Register | WRITE | **HIGH** |
+| 08 | Diagnostics (20 sub-functions) | DIAG | INFO |
+| 15 | Write Multiple Coils | WRITE | **HIGH** |
+| 16 | Write Multiple Registers | WRITE | **HIGH** |
+| 17 | Report Slave ID | DIAG | INFO |
+| 22 | Mask Write Register | WRITE | **HIGH** |
+| 23 | Read/Write Multiple Regs | RD/WR | MED |
+| 43 | MEI Transport | DIAG | INFO |
+
+## Capture Output Formats
+
+Each session saves three files automatically:
+
+| Format | Contents | Use |
+|--------|----------|-----|
+| `.json` | Full frame data + metadata + decoded fields | Replay, scripting, deep analysis |
+| `.csv` | Tabular frame summary | Excel, data analysis |
+| `.hex` | Raw hex dump per frame | Protocol debugging |
+| `_audit.txt` | Security audit report | Documentation, compliance |
 
 ---
 
-Made with ☠️ for the ICS security community
+<div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-Shadow7726-181717?style=flat-square&logo=github)](https://github.com/Shadow7726)
-[![Stars](https://img.shields.io/github/stars/Shadow7726/Modbus-Pentest-Toolkit?style=flat-square&color=e3b341&logo=github)](https://github.com/Shadow7726/Modbus-Pentest-Toolkit/stargazers)
-[![Forks](https://img.shields.io/github/forks/Shadow7726/Modbus-Pentest-Toolkit?style=flat-square&color=58a6ff&logo=github)](https://github.com/Shadow7726/Modbus-Pentest-Toolkit/network/members)
+> [!CAUTION]
+> **For authorized security testing only.** Unauthorized access to industrial control systems is illegal. Always obtain written permission before testing. The authors assume no liability for misuse.
+
+<br/>
+
+[![GitHub](https://img.shields.io/badge/Shadow7726-Profile-181717?style=for-the-badge&logo=github)](https://github.com/Shadow7726)
+[![Stars](https://img.shields.io/github/stars/Shadow7726/ModbusPWN?style=for-the-badge&color=yellow)](https://github.com/Shadow7726/ModbusPWN/stargazers)
+[![Forks](https://img.shields.io/github/forks/Shadow7726/ModbusPWN?style=for-the-badge&color=blue)](https://github.com/Shadow7726/ModbusPWN/network)
 
 </div>
