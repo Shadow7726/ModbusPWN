@@ -18,9 +18,13 @@
 
 *Like Wireshark for the Modbus serial bus — capture, decode, alert, replay.*
 
-[Features](#-features) · [Quick Start](#-quick-start) · [COM Pair Setup](#-com-pair-proxy-windows) · [Usage](#-usage) · [Build .exe](#%EF%B8%8F-build-standalone-exe)
+[Features](#features) · [Install Guide](INSTALL.md) · [COM Pair Setup](#com-pair-proxy-windows) · [Usage](#usage) · [Build .exe](#build-standalone-exe)
 
 </div>
+
+---
+
+> **First time?** Read the **[Step-by-Step Installation Guide](INSTALL.md)** — covers Python, com0com setup, port configuration, and running the tool with screenshots.
 
 ---
 
@@ -301,6 +305,7 @@ ModbusPWN/
 │   ├── build_exe.bat               # Windows .exe build script
 │   └── build_exe.sh                # Linux binary build script
 ├── .gitignore
+├── INSTALL.md                      # Step-by-step installation guide
 └── README.md
 ```
 
